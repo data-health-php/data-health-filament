@@ -1,0 +1,5 @@
+laravel: '@testbench'
+
+providers:
+  - Livewire\LivewireServiceProvider
+  - DataHealth\Filament\DataHealthFilamentServiceProvider

@@ -22,14 +22,14 @@ For installation, usage, and configuration details, see the
 - PHP 8.3 or newer
 - Laravel 12 or 13
 - Filament 5
-- `data-health/data-health` 1.x
+- `data-health/data-health` ^0.1.1
 
 ## Installation
 
 Install the package with Composer:
 
 ```bash
-composer require data-health/data-health-filament
+composer require data-health/data-health-filament:^0.1
 ```
 
 After installation, choose either the Panel Builder integration or the
@@ -61,6 +61,18 @@ To show findings for one model:
 ```blade
 <livewire:data-health-filament::model-findings-table :model="$record" />
 ```
+
+## Finding explanations
+
+The record detail page displays the current `CanExplain` output: expected state,
+observed values, whether the problem still applies, and the observation time.
+Reading an explanation changes neither business data nor finding status. Missing
+or failed explanations display an unavailable message; failures are logged.
+Explanation fields are escaped as text and should contain only audience-appropriate data.
+
+Findings implementing `CanExplain` also provide an **Explain** row action, including
+in standalone Livewire tables. Opening the modal reads current facts without
+running verification or resolution.
 
 ## Configuration
 

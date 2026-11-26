@@ -9,10 +9,11 @@ use DataHealth\Enums\RecordStatus;
 use DataHealth\Filament\Filament\FindingActions;
 use DataHealth\Filament\Support\FindingRecordAction;
 use DataHealth\Models\FindingRecord;
-use Filament\Infolists\Components\CodeEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Components\ViewEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\FontFamily;
 use Filament\Support\Icons\Heroicon;
 
 final class FindingRecordInfolist
@@ -51,8 +52,20 @@ final class FindingRecordInfolist
             Section::make('Affected record')->schema([
                 TextEntry::make('model_type')->label('Model'),
                 TextEntry::make('model_id')->label('Model ID'),
-                CodeEntry::make('context')->columnSpanFull()->copyable(),
+                TextEntry::make('context')
+                    ->state(fn (FindingRecord $record): string => json_encode($record->context, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR))
+                    ->fontFamily(FontFamily::Mono)
+                    ->extraAttributes(['class' => 'whitespace-pre-wrap'])
+                    ->columnSpanFull()
+                    ->copyable(),
             ])->columns(2)->columnSpanFull(),
+            Section::make('Current explanation')->schema([
+                ViewEntry::make('explanation')
+                    ->hiddenLabel()
+                    ->state(fn (FindingRecord $record): ?array => FindingRecordAction::explanation($record))
+                    ->view('data-health-filament::finding-explanation')
+                    ->columnSpanFull(),
+            ])->columnSpanFull(),
             Section::make('Verify')
                 ->description(fn (FindingRecord $record): string => FindingRecordAction::methodDescription(
                     $record,

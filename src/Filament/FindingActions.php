@@ -11,6 +11,7 @@ use DataHealth\Filament\Support\FindingRecordAction;
 use DataHealth\Models\FindingRecord;
 use Filament\Actions\Action;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\View\View;
 
 final class FindingActions
 {
@@ -42,6 +43,21 @@ final class FindingActions
 
                 $action->success();
             });
+    }
+
+    public static function explain(): Action
+    {
+        return Action::make('explain')
+            ->label('Explain')
+            ->icon(Heroicon::OutlinedInformationCircle)
+            ->modalHeading('Current explanation')
+            ->modalSubmitAction(false)
+            ->modalCancelActionLabel('Close')
+            ->visible(fn (FindingRecord $record): bool => FindingRecordAction::canExplain($record))
+            ->modalContent(fn (FindingRecord $record): View => view(
+                'data-health-filament::finding-explanation',
+                ['explanation' => FindingRecordAction::explanation($record)],
+            ));
     }
 
     public static function verify(): Action
@@ -127,6 +143,7 @@ final class FindingActions
     public static function all(): array
     {
         return [
+            self::explain(),
             self::assign(),
             self::verify(),
             self::resolve(),
