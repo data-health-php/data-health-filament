@@ -1,0 +1,2 @@
+# Keep PHP source files and Blade templates on LF on every platform.
+*.php text eol=lf
